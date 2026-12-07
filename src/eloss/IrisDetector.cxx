@@ -1,6 +1,7 @@
 #include "IrisDetector.h"
 #include "YYDetector.h"
 #include "CsIDetector.h"
+#include "S3Detector.h"
 
 template <class T>
 double IrisDetector<T>::eLossFrontDL(nucleus nuc, double ein, double theta, int direct)
@@ -172,3 +173,4 @@ double IrisDetector<T>::eAddDL(std::vector<DetMat> layer, nucleus nuc, double ei
 
 template class IrisDetector<YYDetector>;
 template class IrisDetector<CsIDetector>;
+template class IrisDetector<S3Detector>;
