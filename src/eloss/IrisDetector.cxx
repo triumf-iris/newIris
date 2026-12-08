@@ -105,7 +105,7 @@ double IrisDetector<T>::eAddAll(nucleus nuc, double ein, double theta, int direc
         ecurr += eAddMain(nuc, ecurr, theta, direct);
         ecurr += eAddBackDL(nuc, ecurr, theta, direct);
     }
-    return ecurr;
+    return ecurr - ein;
 }
 
 template <class T>
@@ -124,7 +124,7 @@ double IrisDetector<T>::eAddAll(nucleus nuc, double ein, double thickness, doubl
         ecurr += eAddMain(nuc, ecurr, thickness, theta, direct);
         ecurr += eAddBackDL(nuc, ecurr, theta, direct);
     }
-    return ecurr;
+    return ecurr - ein;
 }
 
 template <class T>
@@ -168,7 +168,7 @@ double IrisDetector<T>::eAddDL(std::vector<DetMat> layer, nucleus nuc, double ei
             ecurr += elossFi(nuc, ecurr, item.second / cos(theta), item.first.first);
         }
     }
-    return ecurr;
+    return ecurr - ein;
 }
 
 template class IrisDetector<YYDetector>;
