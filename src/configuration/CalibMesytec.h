@@ -3,6 +3,8 @@
 #ifndef CalibMesytec_H
 #define CalibMesytec_H
 #include <string>
+#include <array>
+#include <vector>
 
 // Extern
 // extern int gMesytecnitems;
@@ -57,6 +59,24 @@ public:
 	virtual void Load(std::string filename);
 	virtual void Print();
 	virtual void Clear();
+
+	int CalibrateCsI1(std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain);
+	int CalibrateCsI2(std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain);
+	int CalibrateSd1r(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateSd1s(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateSd2r(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateSd2s(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateSur(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateSus(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateYd(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateYu(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateZdx(std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateZdy(std::vector<float> &offset, std::vector<float> &gain);
+
+private:
+	int CalibrateDetector(std::string file, bool boolDet, std::vector<float> &offset, std::vector<float> &gain);
+	int CalibrateDetector(std::string file, bool boolDet, std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain);
+
 };
 
 #endif
