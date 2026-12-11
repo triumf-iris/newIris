@@ -305,3 +305,177 @@ void CalibMesytec::Print()
 void CalibMesytec::Clear()
 {
 }
+
+int CalibMesytec::CalibrateDetector(std::string file, bool boolDet, std::vector<float> &offset, std::vector<float> &gain)
+{
+	int Chan = -1;
+	double a, b;
+
+	//************** Calibrate IC, not yet implemented! *********************************
+	FILE *pFile;
+	char lineBuff[256];
+
+	Chan = -1;
+
+	if(!(offset.size() > 0) || offset.size() != gain.size())
+	{
+		printf("Vectors sizes not set correctly! Either zero or mismatch. \n");
+		return -1; // Vectors improperly defined.
+	}
+
+	pFile = fopen(file.c_str(), "r");
+
+	if (pFile == NULL || boolDet == false)
+	{
+		//fprintf(logFile, "No calibration file for Sd2 rings. Skipping Sd2r calibration.\n");
+		//printf("No calibration file for Sd2 rings. Skipping Sd2r calibration.\n");
+		for (size_t i = 0; i < offset.size(); i++)
+		{
+			offset[i] = 0.;
+			gain[i] = 1.;
+		}
+		return 1; //No Calibration file. Skipping calibration.
+	}
+	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
+	{
+		printf("Reading config file '%s'\n", file.c_str());
+		int baseChan = -1;
+		for (size_t i = 0; i < offset.size(); i++)
+		{
+			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
+			{
+				if(baseChan == -1)
+					baseChan = Chan;
+				offset[Chan - baseChan] = a;
+				gain[Chan - baseChan] = b;
+				printf("Offset/Pedestal %lf Gain %lf\n", offset[Chan - baseChan], gain[Chan - baseChan]);
+			}
+		}
+		fclose(pFile);
+		printf("\n");
+		return 0; //Caibration successful
+	}
+	else
+		return 2; //Calibration file exists but is empty. Skipping Calibration.
+}
+
+int CalibMesytec::CalibrateDetector(std::string file, bool boolDet, std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain)
+{
+	int Chan = -1;
+	double a, b;
+	int g; // for ringwise calibration of CsI
+
+	//************** Calibrate IC, not yet implemented! *********************************
+	FILE *pFile;
+	char lineBuff[256];
+
+	Chan = -1;
+
+	if(!(offset.size() > 0) || offset.size() != gain.size() || offset[0].size() != gain[0].size())
+	{
+		printf("Vectors sizes not set correctly! Either zero or mismatch. \n");
+		return -1; // Vectors improperly defined.
+	}
+
+	pFile = fopen(file.c_str(), "r");
+
+	if (pFile == NULL || boolDet == false)
+	{
+		// perror ("No file");
+		//fprintf(logFile, "No calibration file for CsI1. Skipping CsI1 calibration.\n");
+		//printf("No calibration file for CsI1. Skipping CsI1 calibration.\n");
+		for (size_t i = 0; i < offset.size(); i++)
+		{
+			for (size_t j = 0; j < offset[0].size(); j++)
+			{
+				gain[i][j] = 1.;
+				offset[i][j] = 0.;
+			} // for
+		}
+		return 1; //No Calibration file. Skipping calibration.
+	}
+	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
+	{
+		printf("Reading config file '%s'\n", file.c_str());
+		int baseChan = -1;
+		for (size_t i = 0; i < offset[0].size(); i++)
+		{
+			for (size_t j = 0; j < offset.size(); j++)
+			{
+				if (fscanf(pFile, "%d%d%lf%lf", &Chan, &g, &a, &b) == 4)
+				{
+					if(baseChan == -1)
+						baseChan = Chan;
+					offset[g][Chan - baseChan] = a;
+					gain[g][Chan - baseChan] = b;
+					printf("calibration par: adc =%d\tc=%d\tpeds=%f\tgain=%f\n", Chan, g, a, b);
+				}
+			} // for
+		}
+		fclose(pFile);
+		printf("\n");
+		return 0; //Caibration successful
+	}
+	else
+		return 2; //Calibration file exists but is empty. Skipping Calibration.
+}
+
+int CalibMesytec::CalibrateCsI1(std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain)
+{
+	return CalibrateDetector(fileCsI1, boolCsI1, offset, gain);
+}
+
+int CalibMesytec::CalibrateCsI2(std::vector<std::vector<double>> &offset, std::vector<std::vector<double>> &gain)
+{
+	return CalibrateDetector(fileCsI2, boolCsI2, offset, gain);
+}
+
+int CalibMesytec::CalibrateSd1r(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSd1r, boolSd1r, offset, gain);
+}
+
+int CalibMesytec::CalibrateSd1s(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSd1s, boolSd1s, offset, gain);
+}
+
+int CalibMesytec::CalibrateSd2r(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSd2r, boolSd2r, offset, gain);
+}
+
+int CalibMesytec::CalibrateSd2s(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSd2s, boolSd2s, offset, gain);
+}
+
+int CalibMesytec::CalibrateSur(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSur, boolSur, offset, gain);
+}
+
+int CalibMesytec::CalibrateSus(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileSus, boolSus, offset, gain);
+}
+
+int CalibMesytec::CalibrateYd(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileYd, boolYd, offset, gain);
+}
+
+int CalibMesytec::CalibrateYu(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileYu, boolYu, offset, gain);
+}
+
+int CalibMesytec::CalibrateZdx(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileZdx, boolZdx, offset, gain);
+}
+
+int CalibMesytec::CalibrateZdy(std::vector<float> &offset, std::vector<float> &gain)
+{
+	return CalibrateDetector(fileZdy, boolZdy, offset, gain);
+}

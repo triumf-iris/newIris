@@ -9,6 +9,7 @@
 #include <signal.h>
 #include <stdint.h>
 #include <vector>
+#include <array>
 
 #include "TMidasEvent.h"
 #include <TFile.h>
@@ -57,13 +58,13 @@ const int NZdyChannels = 16;
 // AS Ion Chamber
 float ICEnergy[32] = {0};
 float ICADC[32] = {0};
-float ICGain[NICChannels] = {1.};
-float ICPed[NICChannels] = {0.};
+std::vector<float> ICGain(NICChannels, 1);
+std::vector<float> ICPed(NICChannels);
 
 int TrADC[NTrChannels] = {0};
 float TrEnergy[NTrChannels] = {0};
-float TrGain[NTrChannels] = {1.};
-float TrPed[NTrChannels] = {0.};
+std::vector<float> TrGain(NTrChannels, 1);
+std::vector<float> TrPed(NTrChannels);
 // SSB
 int SSBADC = 0;
 float SSBEnergy = 0;
@@ -77,76 +78,76 @@ float ScPed = 0;
 
 int CsI1ADC[16] = {0};
 float CsI1[16] = {0}; //, CsI1Energy2; //CsI energy
-double CsI1Gain[NCsI1Group][NCsIChannels] = {{1.}};
-double CsI1Ped[NCsI1Group][NCsIChannels] = {{0.}};
+std::vector<std::vector<double>> CsI1Gain(NCsI1Group, std::vector<double>(NCsIChannels, 1));
+std::vector<std::vector<double>> CsI1Ped(NCsI1Group, std::vector<double>(NCsIChannels));
 
 int CsI2ADC[16] = {0};
 float CsI2[16] = {0}; //, CsI2Energy2; //CsI energy
-double CsI2Gain[NCsI2Group][NCsIChannels] = {{1.}};
-double CsI2Ped[NCsI2Group][NCsIChannels] = {{0.}};
+std::vector<std::vector<double>> CsI2Gain(NCsI2Group, std::vector<double>(NCsIChannels, 1));
+std::vector<std::vector<double>> CsI2Ped(NCsI2Group, std::vector<double>(NCsIChannels));
 
 // AS S3
 int Sd1rADC[NSd1rChannels];
 float Sd1r[NSd1rChannels];
-float Sd1rGain[NSd1rChannels] = {1.};
-float Sd1rOffset[NSd1rChannels] = {0.};
-float Sd1rPed[NSd1sChannels] = {0.};
-float Sd1rGain2[NSd1rChannels] = {1.};	 // recalibration parameters
-float Sd1rOffset2[NSd1rChannels] = {0.}; // recalibration parameters
+std::vector<float> Sd1rGain(NSd1rChannels, 1);
+std::vector<float> Sd1rOffset(NSd1rChannels);
+std::vector<float> Sd1rPed(NSd1rChannels);
+std::vector<float> Sd1rGain2(NSd1rChannels, 1);
+std::vector<float> Sd1rOffset2(NSd1rChannels);
 
 int Sd1sADC[NSd1sChannels];
 float Sd1s[NSd1sChannels];
-float Sd1sGain[NSd1sChannels] = {1.};
-float Sd1sOffset[NSd1sChannels] = {0.};
-float Sd1sPed[NSd1sChannels] = {0.};
+std::vector<float> Sd1sGain(NSd1sChannels, 1);
+std::vector<float> Sd1sOffset(NSd1sChannels);
+std::vector<float> Sd1sPed(NSd1sChannels);
 
 int Sd2rADC[NSd2rChannels];
 float Sd2r[NSd2rChannels];
-float Sd2rGain[NSd2rChannels] = {1.};
-float Sd2rOffset[NSd2rChannels] = {0.};
-float Sd2rPed[NSd1sChannels] = {0.};
+std::vector<float> Sd2rGain(NSd2rChannels, 1);
+std::vector<float> Sd2rOffset(NSd2rChannels);
+std::vector<float> Sd2rPed(NSd2rChannels);
 
 int Sd2sADC[NSd2sChannels];
 float Sd2s[NSd2sChannels];
-float Sd2sGain[NSd2sChannels] = {1.};
-float Sd2sOffset[NSd2sChannels] = {0.};
-float Sd2sPed[NSd1sChannels] = {0.};
+std::vector<float> Sd2sGain(NSd2sChannels, 1);
+std::vector<float> Sd2sOffset(NSd2sChannels);
+std::vector<float> Sd2sPed(NSd2sChannels);
 
 int SurADC[NSurChannels];
 float Sur[NSurChannels];
-float SurGain[NSurChannels] = {1.};
-float SurOffset[NSurChannels] = {0.};
-float SurPed[NSusChannels] = {0.};
+std::vector<float> SurGain(NSurChannels, 1);
+std::vector<float> SurOffset(NSurChannels);
+std::vector<float> SurPed(NSurChannels);
 
 int SusADC[NSusChannels];
 float Sus[NSusChannels];
-float SusGain[NSusChannels] = {1.};
-float SusOffset[NSusChannels] = {0.};
-float SusPed[NSusChannels] = {0.};
+std::vector<float> SusGain(NSusChannels, 1);
+std::vector<float> SusOffset(NSusChannels);
+std::vector<float> SusPed(NSusChannels);
 
 int YdADC[NYdChannels] = {0};
 float Yd[NYdChannels] = {0.};
-float YdGain[NYdChannels] = {1.};
-float YdOffset[NYdChannels] = {0.};
-float YdPedestal[NYdChannels] = {0.};
+std::vector<float> YdGain(NYdChannels, 1);
+std::vector<float> YdOffset(NYdChannels);
+std::vector<float> YdPedestal(NYdChannels);
 
 int YuADC[NYuChannels] = {0};
 float Yu[NYuChannels] = {0};
-float YuGain[NYuChannels] = {1.};
-float YuOffset[NYuChannels] = {0.};
-float YuPedestal[NYuChannels] = {0.};
+std::vector<float> YuGain(NYuChannels, 1);
+std::vector<float> YuOffset(NYuChannels);
+std::vector<float> YuPedestal(NYuChannels);
 
 int ZdxADC[NZdxChannels];
 float Zdx[NZdxChannels];
-float ZdxGain[NZdxChannels] = {1.};
-float ZdxOffset[NZdxChannels] = {0.};
-float ZdxPed[NZdxChannels] = {0.};
+std::vector<float> ZdxGain(NZdxChannels, 1);
+std::vector<float> ZdxOffset(NZdxChannels);
+std::vector<float> ZdxPed(NZdxChannels);
 
 int ZdyADC[NZdyChannels];
 float Zdy[NZdyChannels];
-float ZdyGain[NZdyChannels] = {1.};
-float ZdyOffset[NZdyChannels] = {0.};
-float ZdyPed[NZdyChannels] = {0.};
+std::vector<float> ZdyGain(NZdyChannels, 1);
+std::vector<float> ZdyOffset(NZdyChannels);
+std::vector<float> ZdyPed(NZdyChannels);
 
 // Time dependent corrections
 float SiTCorrFactor = 1.;
@@ -366,7 +367,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 				}
 
 				// Second downstream S3 detector, rings
-				if (modid == 2 && vpeak > adcThresh && vpeak < 3840)
+				if (modid == 2 && vpeak > adcThresh && vpeak < 3840 && channel < NSd2rChannels)
 				{
 					Sd2rADC[channel] = vpeak;
 					if (channel < 16)
@@ -415,7 +416,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 				}
 
 				// First downstream S3 detector, rings
-				if (modid == 4 && vpeak > adcThresh && vpeak < 3840)
+				if (modid == 4 && vpeak > adcThresh && vpeak < 3840 && channel < NSd1rChannels)
 				{
 					Sd1rADC[channel] = vpeak;
 					if (!usePeds)
@@ -1257,6 +1258,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 			if (det.TSusMul >= i)
 				break;
 		}
+		
 
 		// Upstream YY1
 		for (Int_t i = 0; i < NYuChannels; i++)
@@ -1420,12 +1422,14 @@ void Calibrate_Mesytec(int run) {
 	// Temporary variables for calibration
 	Int_t Chan = -1;
 	double a, b;
-	int g; // for ringwise calibration of CsI
+	//int g; // for ringwise calibration of CsI
 
 	//************** Calibrate IC, not yet implemented! *********************************
 	FILE *pFile;
 	FILE *logFile;
 	char lineBuff[256];
+
+	int result = -999;
 
 	// logfile
 	logFile = fopen("treeIris.log", "w");
@@ -1530,85 +1534,33 @@ void Calibrate_Mesytec(int run) {
 	//*****************************************************************
 
 	//*************** Calibrate CsI1 ******************************
-	Chan = -1;
 
-	pFile = fopen(calMesy.fileCsI1.data(), "r");
-	if (pFile == NULL || calMesy.boolCsI1 == false)
+	result = calMesy.CalibrateCsI1(CsI1Ped, CsI1Gain);
+
+	if (result == 1)
 	{
 		// perror ("No file");
 		fprintf(logFile, "No calibration file for CsI1. Skipping CsI1 calibration.\n");
 		printf("No calibration file for CsI1. Skipping CsI1 calibration.\n");
-		for (int i = 0; i < 16; i++)
-		{
-			for (int j = 0; j < NCsI1Group; j++)
-			{
-				CsI1Gain[j][i] = 1.;
-				CsI1Ped[j][i] = 0.;
-			} // for
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading config file '%s'\n", calMesy.fileCsI1.data());
-		for (int i = 0; i < 16; i++)
-		{
-			for (int j = 0; j < NCsI1Group; j++)
-			{
-				if (fscanf(pFile, "%d%d%lf%lf", &Chan, &g, &a, &b) == 4)
-				{
-					CsI1Ped[g][Chan - 32] = a;
-					CsI1Gain[g][Chan - 32] = b;
-					printf("CsI1 calibration par: adc =%d\tc=%d\tpeds=%f\tgain=%f\n", Chan, g, a, b);
-				}
-			} // for
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
+	else if (result == 2)
 	{
 		printf("Calibration file for CsI1 exists but is empty. Skipping CsI1 calibration.\n");
 	}
 
-	// else
 	// ******************************************************************
 	//
 	// ******************** Calibrate CsI2 *****************************
-	pFile = fopen(calMesy.fileCsI2.data(), "r");
 
-	if (pFile == NULL || calMesy.boolCsI2 == false)
+	result = calMesy.CalibrateCsI2(CsI2Ped, CsI2Gain);
+
+	if (result == 1)
 	{
+		// perror ("No file");
 		fprintf(logFile, "No calibration file for CsI2. Skipping CsI2 calibration.\n");
 		printf("No calibration file for CsI2. Skipping CsI2 calibration.\n");
-		for (int i = 0; i < 16; i++)
-		{
-			for (int j = 0; j < NCsI2Group; j++)
-			{
-				CsI2Gain[j][i] = 1.;
-				CsI2Ped[j][i] = 0.;
-			} // for
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading config file '%s'\n", calMesy.fileCsI2.data());
-		for (int i = 0; i < 16; i++)
-		{
-			for (int j = 0; j < NCsI2Group; j++)
-			{
-				if (fscanf(pFile, "%d%d%lf%lf", &Chan, &g, &a, &b) == 4)
-				{
-					CsI2Ped[g][Chan - 48] = a;
-					CsI2Gain[g][Chan - 48] = b;
-					// printf("CsIPed %lf CsIgain %lf\n",a,b);
-					printf("CsI2 calibration par: adc =%d\tc=%d\tpeds=%f\tgain=%f\n", Chan, g, a, b);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
+	else if (result == 2)
 	{
 		printf("Calibration file for CsI2 exists but is empty. Skipping CsI2 calibration.\n");
 	}
@@ -1617,455 +1569,172 @@ void Calibrate_Mesytec(int run) {
 	//************************************************************************
 
 	//**************** Calibrate Sd2 rings ****************************************
-	Chan = -1;
+	if(usePeds)
+		result = calMesy.CalibrateSd2r(Sd2rPed, Sd2rGain);
+	else
+		result = calMesy.CalibrateSd2r(Sd2rOffset, Sd2rGain);
 
-	pFile = fopen(calMesy.fileSd2r.data(), "r");
-
-	if (pFile == NULL || calMesy.boolSd2r == false)
+	if (result == 1)
 	{
 		fprintf(logFile, "No calibration file for Sd2 rings. Skipping Sd2r calibration.\n");
 		printf("No calibration file for Sd2 rings. Skipping Sd2r calibration.\n");
-		for (int i = 0; i < 24; i++)
-		{
-			Sd2rPed[i] = 0.;
-			Sd2rOffset[i] = 0.;
-			Sd2rGain[i] = 1.;
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Sd2r config file '%s'\n", calMesy.fileSd2r.data());
-		for (int i = 0; i < 24; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					Sd2rOffset[Chan - 64] = a;
-					Sd2rGain[Chan - 64] = b;
-					printf("Sd2rOffset %lf Sd2rgain %lf\n", Sd2rOffset[Chan - 64], Sd2rGain[Chan - 64]);
-				}
-				else if (usePeds)
-				{
-					Sd2rPed[Chan - 64] = a;
-					Sd2rGain[Chan - 64] = b;
-					printf("Sd2rPed %lf Sd2rgain %lf\n", Sd2rPed[Chan - 64], Sd2rGain[Chan - 64]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
+	else if (result == 2)
 	{
 		printf("Calibration file for Sd2 rings exists but is empty. Skipping Sd2r calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Sd2 sectors ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileSd2s.data(), "r");
-
-	if (pFile == NULL || calMesy.boolSd2s == false)
-	{
-		fprintf(logFile, "No calibration file for Sd2 sectors. Skipping Sd2s calibration.\n");
-		printf("No calibration file for Sd2 sectors. Skipping Sd2s calibration.\n");
-		for (int i = 0; i < 32; i++)
-		{
-			Sd2sPed[i] = 0.;
-			Sd2sOffset[i] = 0.;
-			Sd2sGain[i] = 1.;
-		}
-	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Sd2s config file '%s'\n", calMesy.fileSd2s.data());
-		for (int i = 0; i < 32; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					Sd2sOffset[Chan - 96] = a;
-					Sd2sGain[Chan - 96] = b;
-					printf("Sd2sOffset %lf Sd2sgain %lf\n", Sd2sOffset[Chan - 96], Sd2sGain[Chan - 96]);
-				}
-				else if (usePeds)
-				{
-					Sd2sPed[Chan - 96] = a;
-					Sd2sGain[Chan - 96] = b;
-					printf("Sd2sPed %lf Sd2sgain %lf\n", Sd2sPed[Chan - 96], Sd2sGain[Chan - 96]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
+	if(usePeds)
+		result = calMesy.CalibrateSd2s(Sd2sPed, Sd2sGain);
 	else
+		result = calMesy.CalibrateSd2s(Sd2sOffset, Sd2sGain);
+
+	if (result == 1)
 	{
-		printf("Calibration file for Sd2 sectors exists but is empty. Skipping Sd2s calibration.\n");
+		fprintf(logFile, "No calibration file for Sd2 segments. Skipping Sd2s calibration.\n");
+		printf("No calibration file for Sd2 segments. Skipping Sd2s calibration.\n");
+	}
+	else if (result == 2)
+	{
+		printf("Calibration file for Sd2 segments exists but is empty. Skipping Sd2s calibration.\n");
 	}
 
 	//************************************************************************
 
 	//**************** Calibrate Sd1 rings ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileSd1r.data(), "r");
+	if(usePeds)
+		result = calMesy.CalibrateSd1r(Sd1rPed, Sd1rGain);
+	else
+		result = calMesy.CalibrateSd1r(Sd1rOffset, Sd1rGain);
 
-	if (pFile == NULL || calMesy.boolSd1r == false)
+	if (result == 1)
 	{
 		fprintf(logFile, "No calibration file for Sd1 rings. Skipping Sd1r calibration.\n");
 		printf("No calibration file for Sd1 rings. Skipping Sd1r calibration.\n");
-		for (int i = 0; i < 24; i++)
-		{
-			Sd1rPed[i] = 0.;
-			Sd1rOffset[i] = 0.;
-			Sd1rGain[i] = 1.;
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
+	else if (result == 2)
 	{
-		printf("Reading Sd1r config file '%s'\n", calMesy.fileSd1r.data());
-		for (int i = 0; i < 24; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					Sd1rOffset[Chan - 128] = a;
-					Sd1rGain[Chan - 128] = b;
-					printf("Sd1rOffset %lf Sd1rGain %lf\n", Sd1rOffset[Chan - 128], Sd1rGain[Chan - 128]);
-				}
-				else if (usePeds)
-				{
-					Sd1rPed[Chan - 128] = a;
-					Sd1rGain[Chan - 128] = b;
-					printf("Sd1rPed %lf Sd1rGain %lf\n", Sd1rPed[Chan - 128], Sd1rGain[Chan - 128]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
-	{
-		printf("Calibration file for Sd1 rings exists but is empty. Skipping Sd1r calibration.\n");
+		printf("Calibration file for Sd2 rings exists but is empty. Skipping Sd2r calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Sd1 sectors ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileSd1s.data(), "r");
-
-	if (pFile == NULL || calMesy.boolSd1s == false)
-	{
-		fprintf(logFile, "No calibration file for Sd1 sectors. Skipping Sd1s calibration.\n");
-		printf("No calibration file for Sd1 sectors. Skipping Sd1s calibration.\n");
-		for (int i = 0; i < 32; i++)
-		{
-			Sd1sPed[i] = 0.;
-			Sd1sOffset[i] = 0.;
-			Sd1sGain[i] = 1.;
-		}
-	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Sd1s config file '%s'\n", calMesy.fileSd1s.data());
-		for (int i = 0; i < 32; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					Sd1sOffset[Chan - 160] = a;
-					Sd1sGain[Chan - 160] = b;
-					printf("Sd1sOffset %lf Sd1sgain %lf\n", Sd1sOffset[Chan - 160], Sd1sGain[Chan - 160]);
-				}
-				else if (usePeds)
-				{
-					Sd1sPed[Chan - 160] = a;
-					Sd1sGain[Chan - 160] = b;
-					printf("Sd1sPed %lf Sd1sgain %lf\n", Sd1sPed[Chan - 160], Sd1sGain[Chan - 160]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
+	if(usePeds)
+		result = calMesy.CalibrateSd1s(Sd1sPed, Sd1sGain);
 	else
+		result = calMesy.CalibrateSd1s(Sd1sOffset, Sd1sGain);
+
+	if (result == 1)
 	{
-		printf("Calibration file for Sd1 sectors exists but is empty. Skipping Sd1s calibration.\n");
+		fprintf(logFile, "No calibration file for Sd1 segments. Skipping Sd1s calibration.\n");
+		printf("No calibration file for Sd1 segments. Skipping Sd1s calibration.\n");
+	}
+	else if (result == 2)
+	{
+		printf("Calibration file for Sd1 segments exists but is empty. Skipping Sd1s calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Su rings ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileSur.data(), "r");
+	if(usePeds)
+		result = calMesy.CalibrateSur(SurPed, SurGain);
+	else
+		result = calMesy.CalibrateSur(SurOffset, SurGain);
 
-	if (pFile == NULL || calMesy.boolSur == false)
+	if (result == 1)
 	{
 		fprintf(logFile, "No calibration file for Su rings. Skipping Sur calibration.\n");
 		printf("No calibration file for Su rings. Skipping Sur calibration.\n");
-		for (int i = 0; i < 24; i++)
-		{
-			SurPed[i] = 0.;
-			SurOffset[i] = 0.;
-			SurGain[i] = 1.;
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Sur config file '%s'\n", calMesy.fileSur.data());
-		for (int i = 0; i < 24; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					SurOffset[Chan - 320] = a;
-					SurGain[Chan - 320] = b;
-					printf("SurOffset %lf Surgain %lf\n", SurOffset[Chan - 320], SurGain[Chan - 320]);
-				}
-				else if (usePeds)
-				{
-					SurPed[Chan - 320] = a;
-					SurGain[Chan - 320] = b;
-					printf("SurPed %lf Surgain %lf\n", SurPed[Chan - 320], SurGain[Chan - 320]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
+	else if (result == 2)
 	{
 		printf("Calibration file for Su rings exists but is empty. Skipping Sur calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Su sectors ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileSus.data(), "r");
-
-	if (pFile == NULL || calMesy.boolSus == false)
-	{
-		fprintf(logFile, "No calibration file for Su sectors. Skipping Sus calibration.\n");
-		printf("No calibration file for Su sectors. Skipping Sus calibration.\n");
-		for (int i = 0; i < 32; i++)
-		{
-			SusPed[i] = 0.;
-			SusOffset[i] = 0.;
-			SusGain[i] = 1.;
-		}
-	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Sus config file '%s'\n", calMesy.fileSus.data());
-		for (int i = 0; i < 32; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					SusOffset[Chan - 352] = a;
-					SusGain[Chan - 352] = b;
-					printf("SusOffset %lf Susgain %lf\n", SusOffset[Chan - 352], SusGain[Chan - 352]);
-				}
-				else if (usePeds)
-				{
-					SusPed[Chan - 352] = a;
-					SusGain[Chan - 352] = b;
-					printf("SusPed %lf Susgain %lf\n", SusPed[Chan - 352], SusGain[Chan - 352]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
+	if(usePeds)
+		result = calMesy.CalibrateSus(SusPed, SusGain);
 	else
+		result = calMesy.CalibrateSus(SusOffset, SusGain);
+
+	if (result == 1)
 	{
-		printf("Calibration file for Su sectors exists but is empty. Skipping Sus calibration.\n");
+		fprintf(logFile, "No calibration file for Su segments. Skipping Sus calibration.\n");
+		printf("No calibration file for Su segments. Skipping Sus calibration.\n");
+	}
+	else if (result == 2)
+	{
+		printf("Calibration file for Su segments exists but is empty. Skipping Sus calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Yd ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileYd.data(), "r");
-
-	if (pFile == NULL || calMesy.boolYd == false)
-	{
-		printf("No calibration file for Yd. Skipping Yd calibration.\n");
-		for (int i = 0; i < NYdChannels; i++)
-		{
-			YdOffset[i] = 0.;
-			YdPedestal[i] = 0.;
-			YdGain[i] = 1.;
-		}
-	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading config file '%s'\n", calMesy.fileYd.data());
-		for (int i = 0; i < NYdChannels; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				YdGain[Chan - 192] = b;
-				if (!usePeds)
-				{
-					YdOffset[Chan - 192] = a;
-					printf("gain %lf offset %lf\t", b, a);
-				}
-				else
-				{
-					YdPedestal[Chan - 192] = a;
-					printf("gain %lf pedestal %lf\t", b, a);
-				}
-				if ((i + 1) % 4 == 0)
-					printf("\n");
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
+	if(usePeds)
+		result = calMesy.CalibrateYd(YdPedestal, YdGain);
 	else
+		result = calMesy.CalibrateYd(YdOffset, YdGain);
+
+	if (result == 1)
 	{
-		printf("Calibration file for Yd exists but is empty. Skipping Yd calibration.\n");
+		fprintf(logFile, "No calibration file for Yd. Skipping Yd calibration.\n");
+		printf("No calibration file for Yd. Skipping Yd calibration.\n");
+	}
+	else if (result == 2)
+	{
+		printf("Calibration file for Yd segments exists but is empty. Skipping Yd calibration.\n");
 	}
 	//************************************************************************
 	//**************** Calibrate Yu ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileYu.data(), "r");
+	if(usePeds)
+		result = calMesy.CalibrateYu(YuPedestal, YuGain);
+	else
+		result = calMesy.CalibrateYu(YuOffset, YuGain);
 
-	if (pFile == NULL || calMesy.boolYu == false)
+	if (result == 1)
 	{
 		fprintf(logFile, "No calibration file for Yu. Skipping Yu calibration.\n");
 		printf("No calibration file for Yu. Skipping Yu calibration.\n");
-		for (int i = 0; i < NYuChannels; i++)
-		{
-			YuOffset[i] = 0.;
-			YuPedestal[i] = 0.;
-			YuGain[i] = 1.;
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
+	else if (result == 2)
 	{
-		printf("Reading config file '%s'\n", calMesy.fileYu.data());
-		for (int i = 0; i < NYuChannels; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				YuGain[Chan - 384] = b;
-				if (!usePeds)
-				{
-					YuOffset[Chan - 384] = a;
-					printf("gain %lf offset %lf\t", b, a);
-				}
-				else
-				{
-					YuPedestal[Chan - 384] = a;
-					printf("gain %lf pedestal %lf\t", b, a);
-				}
-				if ((i + 1) % 4 == 0)
-					printf("\n");
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
-	{
-		printf("Calibration file for Yu exists but is empty. Skipping Yu calibration.\n");
+		printf("Calibration file for Yu segments exists but is empty. Skipping Yu calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Zd horizontal strips ****************************************
-	Chan = -1;
+	if(usePeds)
+		result = calMesy.CalibrateZdy(ZdyPed, ZdyGain);
+	else
+		result = calMesy.CalibrateZdy(ZdyOffset, ZdyGain);
 
-	pFile = fopen(calMesy.fileZdy.data(), "r");
-
-	if (pFile == NULL || calMesy.boolZdy == false)
+	if (result == 1)
 	{
 		fprintf(logFile, "No calibration file for Zd horizontal strips. Skipping Zdy calibration.\n");
 		printf("No calibration file for Zd horizontal strips. Skipping Zdy calibration.\n");
-		for (int i = 0; i < 16; i++)
-		{
-			ZdyPed[i] = 0.;
-			ZdyOffset[i] = 0.;
-			ZdyGain[i] = 1.;
-		}
 	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Zdy config file '%s'\n", calMesy.fileZdy.data());
-		for (int i = 0; i < 16; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					ZdyOffset[Chan - 64] = a;
-					ZdyGain[Chan - 64] = b;
-					printf("%d ZdyOffset %lf Zdygain %lf\n", Chan - 64, ZdyOffset[Chan - 64], ZdyGain[Chan - 64]);
-				}
-				else if (usePeds)
-				{
-					ZdyPed[Chan - 64] = a;
-					ZdyGain[Chan - 64] = b;
-					printf("%d ZdyPed %lf Zdygain %lf\n", Chan - 64, ZdyPed[Chan - 64], ZdyGain[Chan - 64]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
-	else
+	else if (result == 2)
 	{
 		printf("Calibration file for Zd horizontal strips exists but is empty. Skipping Zdy calibration.\n");
 	}
 	//************************************************************************
 
 	//**************** Calibrate Zd vertical strips ****************************************
-	Chan = -1;
-	pFile = fopen(calMesy.fileZdx.data(), "r");
-
-	if (pFile == NULL || calMesy.boolZdx == false)
-	{
-		fprintf(logFile, "No calibration file for Zd vertical strips. Skipping Zdx calibration.\n");
-		printf("No calibration file for Zd vertical strips. Skipping Zdx calibration.\n");
-		for (int i = 0; i < 16; i++)
-		{
-			ZdxPed[i] = 0.;
-			ZdxOffset[i] = 0.;
-			ZdxGain[i] = 1.;
-		}
-	}
-	else if (fgets(lineBuff, sizeof(lineBuff), pFile) != NULL)
-	{
-		printf("Reading Zdx config file '%s'\n", calMesy.fileZdx.data());
-		for (int i = 0; i < 16; i++)
-		{
-			if (fscanf(pFile, "%d%lf%lf", &Chan, &a, &b) == 3)
-			{
-				if (!usePeds)
-				{
-					ZdxOffset[Chan - 96] = a;
-					ZdxGain[Chan - 96] = b;
-					printf("%d ZdxOffset %lf Zdxgain %lf\n", Chan - 64, ZdxOffset[Chan - 96], ZdxGain[Chan - 96]);
-				}
-				else if (usePeds)
-				{
-					ZdxPed[Chan - 96] = a;
-					ZdxGain[Chan - 96] = b;
-					printf("%d ZdxPed %lf Zdxgain %lf\n", Chan - 96, ZdxPed[Chan - 96], ZdxGain[Chan - 96]);
-				}
-			}
-		}
-		fclose(pFile);
-		printf("\n");
-	}
+	if(usePeds)
+		result = calMesy.CalibrateZdx(ZdxPed, ZdxGain);
 	else
+		result = calMesy.CalibrateZdx(ZdxOffset, ZdxGain);
+
+	if (result == 1)
 	{
-		printf("Calibration file for Zd vertical strips exists but is empty. Skipping Zdx calibration.\n");
+		fprintf(logFile, "No calibration file for Zd vertical strips. Skipping Zdy calibration.\n");
+		printf("No calibration file for Zd vertical strips. Skipping Zdy calibration.\n");
+	}
+	else if (result == 2)
+	{
+		printf("Calibration file for Zd vertical strips exists but is empty. Skipping Zdy calibration.\n");
 	}
 
 	//************************************************************************
