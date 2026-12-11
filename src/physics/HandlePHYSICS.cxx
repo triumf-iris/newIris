@@ -667,19 +667,10 @@ void HandlePHYSICS()
 					energy = det->TSd2rEnergy.at(z);
 					energy += S3Detector::eAddBackDL(lej, energy, sd1theta, 1);
 					energy += S3Detector::eAddBackDL(lej, energy, sd1theta, 0);
-					//energy = energy + elossFi(lej, energy, 0.1 * 1.822 * 0.5 / cosTheta, IrisMaterial::P); // phosphorus implant
-					//energy = energy + elossFi(lej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);  // first metal
-					//energy = energy + elossFi(lej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);  // first metal
-					//energy = energy + elossFi(lej, energy, 0.1 * 1.822 * 0.5 / cosTheta, IrisMaterial::P); // phosphorus implant
 				}
 				energy = energy + det->TSd1rEnergy.at(z); // energy lost and measured in Sd1
 
 				energy += S3Detector::eAddFrontDL(lej, energy, sd1theta, 0);
-
-				//energy = energy + elossFi(lej, energy, 0.1 * 2.35 * 0.5 / cosTheta, IrisMaterial::B);	 // boron junction implant
-				//energy = energy + elossFi(lej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);	 // first metal
-				//energy = energy + elossFi(lej, energy, 0.1 * 2.32 * 3.5 / cosTheta, IrisMaterial::SiO2); // SiO2
-				//energy = energy + elossFi(lej, energy, 0.1 * 2.7 * 1.5 / cosTheta, IrisMaterial::Al);	 // second metal
 
 				// target/foil Orientation
 				if (geoP.TargetOrientation == kTRUE)
@@ -730,17 +721,11 @@ void HandlePHYSICS()
 
 					ECsI2 += CsIDetector::eAddFrontDL(lej, ECsI2, thetaR2, 0);
 					ECsI2 += YYDetector::eAddBackDL(lej, ECsI2, thetaR2, 0);
-
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 6. * 1.4 * 0.1 / cos(thetaR2), IrisMaterial::Mylar); // Mylar
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 0.3 * 2.702 * 0.1 / cos(thetaR2), IrisMaterial::Al); // 0.3 u Al
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 0.1 * 1.822 * 0.1 / cos(thetaR2), IrisMaterial::P);	 // 0.1Phosphorus
 				}
 				Eb2 = ECsI2 + EYY12; // use measured Yd // change june28
 
 				Eb2 += YYDetector::eAddFrontDL(lej, Eb2, thetaR2, 0);
 
-				//Eb2 = Eb2 + elossFi(lej, Eb2, 0.1 * 2.35 * 0.05 / cos(thetaR2), IrisMaterial::B);  // 0.05 u B
-				//Eb2 = Eb2 + elossFi(lej, Eb2, 0.1 * 2.702 * 0.1 / cos(thetaR2), IrisMaterial::Al); // 0.1 u Al
 				IrisEvent->fEYd2_tlP.push_back(Eb2 - ECsI2);
 				Eb2 = Eb2 + elossFi(lej, Eb2, geoP.TargetThickness / 2. / cos(thetaR2), IrisMaterial::Target); // deuteron energy midtarget
 
@@ -794,17 +779,11 @@ void HandlePHYSICS()
 
 					ECsI2 += CsIDetector::eAddFrontDL(lej, ECsI2, thetaR2, 0);
 					ECsI2 += YYDetector::eAddBackDL(lej, ECsI2, thetaR2, 0);
-
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 0.1 * 1.4 * 6. / cos(thetaR2), IrisMaterial::Mylar); // Mylar
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 0.1 * 2.702 * 0.3 / cos(thetaR2), IrisMaterial::Al); // 0.3 u Al
-					//ECsI2 = ECsI2 + elossFi(lej, ECsI2, 0.1 * 1.822 * 0.1 / cos(thetaR2), IrisMaterial::P);
-				} // 0.1Phosphorus
+				}
 				Eb2 = ECsI2 + EYY12; // use measured Yd // change june28
 
 				Eb2 += YYDetector::eAddFrontDL(lej, Eb2, thetaR2, 0);
 
-				//Eb2 = Eb2 + elossFi(lej, Eb2, 0.1 * 2.35 * 0.05 / cos(thetaR2), IrisMaterial::B);  // 0.05 u B
-				//Eb2 = Eb2 + elossFi(lej, Eb2, 0.1 * 2.702 * 0.1 / cos(thetaR2), IrisMaterial::Al); // 0.1 u Al
 				IrisEvent->fEYd1_tlP.push_back(Eb2 - ECsI2);
 				Eb2 = Eb2 + elossFi(lej, Eb2, geoP.TargetThickness / 2. / cos(thetaR2), IrisMaterial::Target); // deuteron energy midtarget
 
@@ -852,18 +831,10 @@ void HandlePHYSICS()
 					energy = det->TSd2rEnergy.at(z);
 					energy += S3Detector::eAddBackDL(hej, energy, sd1theta, 1);
 					energy += S3Detector::eAddBackDL(hej, energy, sd1theta, 0);
-					//energy = energy + elossFi(hej, energy, 0.1 * 1.822 * 0.5 / cosTheta, IrisMaterial::P); // phosphorus implant
-					//energy = energy + elossFi(hej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);  // first metal
-					//energy = energy + elossFi(hej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);  // first metal
-					//energy = energy + elossFi(hej, energy, 0.1 * 1.822 * 0.5 / cosTheta, IrisMaterial::P); // phosphorus implant
 				}
 				energy = energy + det->TSd1rEnergy.at(z); // energy lost and measured in Sd1
 
 				energy += S3Detector::eAddFrontDL(hej, energy, sd1theta, 0);
-				//energy = energy + elossFi(hej, energy, 0.1 * 2.35 * 0.5 / cosTheta, IrisMaterial::B);	 // boron junction implant
-				//energy = energy + elossFi(hej, energy, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);	 // first metal
-				//energy = energy + elossFi(hej, energy, 0.1 * 2.32 * 3.5 / cosTheta, IrisMaterial::SiO2); // SiO2
-				//energy = energy + elossFi(hej, energy, 0.1 * 2.7 * 1.5 / cosTheta, IrisMaterial::Al);	 // second metal
 
 				// target/foil Orientation
 				if (geoP.TargetOrientation == kTRUE)
@@ -914,15 +885,10 @@ void HandlePHYSICS()
 					ECsI1 += CsIDetector::eAddFrontDL(hej, ECsI1, thetaR, 0);
 					ECsI1 += YYDetector::eAddBackDL(hej, ECsI1, thetaR, 0);
 
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 1.397 * 6. / cos(thetaR), IrisMaterial::Mylar); // Mylar
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 2.702 * 0.3 / cos(thetaR), IrisMaterial::Al);	  // 0.3 u Al
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 1.8219 * 0.1 / cos(thetaR), IrisMaterial::P);
-				} // 0.1Phosphorus
+				}
 				Eb1 = ECsI1 + EYY1; // use measured Yd // change june28
 
 				Eb1 += YYDetector::eAddFrontDL(hej, Eb1, thetaR, 0);
-				//Eb1 = Eb1 + elossFi(hej, Eb1, 0.1 * 2.3502 * 0.05 / cos(thetaR), IrisMaterial::B); // 0.05 u B
-				//Eb1 = Eb1 + elossFi(hej, Eb1, 0.1 * 2.702 * 0.1 / cos(thetaR), IrisMaterial::Al);  // 0.1 u Al
 				IrisEvent->fEYd1_blP.push_back(Eb1 - ECsI1);
 				Eb1 = Eb1 + elossFi(hej, Eb1, geoP.TargetThickness / 2. / cos(thetaR), IrisMaterial::Target); // deuteron energy midtarget
 
@@ -976,17 +942,11 @@ void HandlePHYSICS()
 
 					ECsI1 += CsIDetector::eAddFrontDL(hej, ECsI1, thetaR, 0);
 					ECsI1 += YYDetector::eAddBackDL(hej, ECsI1, thetaR, 0);
-
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 1.397 * 6. / cos(thetaR), IrisMaterial::Mylar); // Mylar
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 2.702 * 0.3 / cos(thetaR), IrisMaterial::Al);	  // 0.3 u Al
-					//ECsI1 = ECsI1 + elossFi(hej, ECsI1, 0.1 * 1.8219 * 0.1 / cos(thetaR), IrisMaterial::P);
-				} // 0.1Phosphorus
+				}
 				Eb1 = ECsI1 + EYY1; // use measured Yd // change june28
 
 				Eb1 += YYDetector::eAddFrontDL(hej, Eb1, thetaR, 0);
 
-				//Eb1 = Eb1 + elossFi(hej, Eb1, 0.1 * 2.3502 * 0.05 / cos(thetaR), IrisMaterial::B); // 0.05 u B
-				//Eb1 = Eb1 + elossFi(hej, Eb1, 0.1 * 2.702 * 0.1 / cos(thetaR), IrisMaterial::Al);  // 0.1 u Al
 				IrisEvent->fEYd2_blP.push_back(Eb1 - ECsI1);
 				Eb1 = Eb1 + elossFi(hej, Eb1, geoP.TargetThickness / 2. / cos(thetaR), IrisMaterial::Target); // deuteron energy midtarget
 
@@ -1036,8 +996,6 @@ void HandlePHYSICS()
 
 			EbU += YYDetector::eAddFrontDL(hej, EbU, thetaR, 0);
 
-			//EbU = EbU + elossFi(lej, EbU, 0.1 * 2.35 * 0.05 / cosTheta, IrisMaterial::B);			   // 0.05 u B
-			//EbU = EbU + elossFi(lej, EbU, 0.1 * 2.70 * 0.1 / cosTheta, IrisMaterial::Al);			   // 0.1 u Al
 			EbU = EbU + elossFi(lej, EbU, geoP.TargetThickness / 2. / cosTheta, IrisMaterial::Target); // deuteron energy midtarget
 
 			if (geoP.TargetOrientation == kFALSE)
@@ -1076,8 +1034,6 @@ void HandlePHYSICS()
 			EbUSd = det->TSurEnergy.at(0);
 			// sector side
 			EbUSd += S3Detector::eLossBackDL(lej, EbUSd, thetaR, 1);
-			//EbUSd = EbUSd + elossFi(lej, EbUSd, 0.1 * 1.822 * 0.5 / cosTheta, IrisMaterial::P);				 // phosphorus implant
-			//EbUSd = EbUSd + elossFi(lej, EbUSd, 0.1 * 2.7 * 0.3 / cosTheta, IrisMaterial::Al);				 // metal
 			EbUSd = EbUSd + elossFi(lej, EbUSd, geoP.TargetThickness / 2. / cosTheta, IrisMaterial::Target); // deuteron energy midtarget
 
 			if (geoP.TargetOrientation == kFALSE)
