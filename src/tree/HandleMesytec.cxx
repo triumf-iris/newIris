@@ -260,7 +260,6 @@ int clearDetectors()
 
 void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pdet, TString CalibFile, bool gUseRaw)
 {
-	//std::cout << "Start: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 	IDet det;
 	uint32_t *data;
 	int i, debug = 0, debug1 = 0;
@@ -367,7 +366,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 					}
 				}
 
-				//std::cout << "doing S3 calib" << std::endl;
 				// Second downstream S3 detector, rings
 				if (modid == 2 && vpeak > adcThresh && vpeak < 3840 && channel < NSd2rChannels)
 				{
@@ -387,7 +385,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 							Zdy[channel] = ZdyGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - ZdyPed[channel]);
 					}
 				}
-				//std::cout << "End SD2R: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				// Second downstream S3 detector, segments
 				if (modid == 3 && vpeak > adcThresh && vpeak < 3840)
@@ -417,7 +414,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 							Zdx[channel] = ZdxGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - ZdxPed[channel]);
 					}
 				}
-				//std::cout << "End SD2S: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				// First downstream S3 detector, rings
 				if (modid == 4 && vpeak > adcThresh && vpeak < 3840 && channel < NSd1rChannels)
@@ -431,9 +427,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 					{
 						Sd1r[channel] = Sd1rGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - Sd1rPed[channel]);
 					}
-					//std::cout << "channel: " << channel << std::endl;
 				}
-				//std::cout << "End SD1R: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 				// First downstream S3 detector, segments
 				if (modid == 5 && vpeak > adcThresh && vpeak < 3840)
 				{
@@ -447,9 +441,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						Sd1s[channel] = Sd1sGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - Sd1sPed[channel]);
 					}
 				}
-				//std::cout << "End SD1S: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
-				//std::cout << "doing YY calib" << std::endl;
 				// Downstream YY1 detector
 				// if (modid>5 && modid<10 && vpeak>adcThresh  && vpeak<3500){
 				if (modid > 5 && modid < 10 && vpeak > adcThresh && vpeak < 3840)
@@ -468,7 +460,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 					if (channel > 15)
 						ydNo = (modid - 6) * 2 + 2;
 				}
-				//std::cout << "End YY1 D: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				// Upstream S3 detector, rings
 				if (modid == 10 && vpeak > adcThresh && vpeak < 3840)
@@ -483,7 +474,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						Sur[channel] = SurGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - SurPed[channel]);
 					}
 				}
-				//std::cout << "End Sur: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				// Upstream S3 detector, segments
 				if (modid == 11 && vpeak > adcThresh && vpeak < 3840)
@@ -498,7 +488,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						Sus[channel] = SusGain[channel] * (((float)vpeak + gRandomise * fRandom.Uniform(-0.5, 0.5)) - SusPed[channel]);
 					}
 				}
-				//std::cout << "End Sus: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				// Upstream YY1 detector
 				if (modid > 11 && modid < 16 && vpeak > adcThresh && vpeak < 3840)
@@ -517,7 +506,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 					if (channel > 15)
 						yuNo = (modid - 12) * 2 + 2;
 				}
-				//std::cout << "End YY1 U: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 				break;
 			} // switch
@@ -982,7 +970,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 			det.TZdPhi.push_back(phi);
 		}
 
-		//std::cout << "doing CsI calib" << std::endl;
 		// CsI
 		det.TCsI1Energy.resize(det.TYdMul, NaN);
 		det.TCsI2Energy.resize(det.TYdMul, NaN);
@@ -1011,7 +998,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						{ // checks whether CsI sector matches the Yd Sector
 							det.TCsI1Mul++;
 							int m = (det.TYdChannel.at(l) % 16) / (16 / NCsI1Group);
-							//std::cout << "m: " << m << "; maxCh: " << maxCh << "; CsI1Ped.size: " << CsI1Ped.size() << "; CsI1Ped[0].size: " << CsI1Ped[0].size() << std::endl; 
 							det.TCsI1Energy.at(l) = (CsI1[maxCh] - CsI1Ped[m][maxCh]) * CsI1Gain[m][maxCh];
 							det.TCsI1Channel.at(l) = maxCh;
 							if (gUseRaw)
@@ -1070,7 +1056,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						{ // checks whether CsI sector matches the Yd Sector
 							det.TCsI1Mul++;
 							int m = (det.TYdChannel.at(l) % 16) / (16 / NCsI1Group);
-							//std::cout << "m: " << m << "; maxCh: " << maxCh << "; CsI1Ped.size: " << CsI1Ped.size() << "; CsI1Ped[0].size: " << CsI1Ped[0].size() << std::endl; 
 							det.TCsI1Energy.at(l) = (CsI1[maxCh] - CsI1Ped[m][maxCh]) * CsI1Gain[m][maxCh];
 							det.TCsI1Channel.at(l) = maxCh;
 							if (gUseRaw)
@@ -1129,7 +1114,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 						{ // checks whether CsI sector matches the Yd Sector
 							det.TCsI2Mul++;
 							int m = (det.TYdChannel.at(l) % 16) / (16 / NCsI2Group);
-							//std::cout << "m: " << m << "; maxCh: " << maxCh << "; CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 							det.TCsI2Energy.at(l) = (CsI2[maxCh] - CsI2Ped[m][maxCh]) * CsI2Gain[m][maxCh];
 							det.TCsI2Channel.at(l) = maxCh;
 							if (gUseRaw)
@@ -1160,8 +1144,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 			else
 				break;
 		}
-		//std::cout << "done CsI calib" << std::endl;
-		//std::cout << "Calibs Done: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 		// Upstream S3, ring side
 		for (Int_t i = 0; i < NSurChannels; i++)
@@ -1277,7 +1259,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 				break;
 		}
 		
-		//std::cout << "Su Done: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 		// Upstream YY1
 		for (Int_t i = 0; i < NYuChannels; i++)
@@ -1340,7 +1321,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 			if (det.TYuMul >= i)
 				break;
 		}
-		//std::cout << "Yu Done: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 		// IC
 		/*
@@ -1368,7 +1348,6 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 				ICADC[i] = 0;
 			}
 		}
-		//std::cout << "End IC: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 		// SSB
 		det.TSSBADC = SSBADC;
@@ -1391,9 +1370,7 @@ void HandleMesytec(TMidasEvent &event, void *ptr, int nitems, int bank, IDet *pd
 		}
 
 		*pdet = det;
-		//std::cout << "End Bank: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 	} // last bank
-	//std::cout << "End: CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 }
 
 //---------------------------------------------------------------------------------
@@ -1575,9 +1552,7 @@ void Calibrate_Mesytec(int run) {
 	//
 	// ******************** Calibrate CsI2 *****************************
 
-	std::cout << "CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 	result = calMesy.CalibrateCsI2(CsI2Ped, CsI2Gain);
-	std::cout << "CsI2Ped.size: " << CsI2Ped.size() << "; CsI2Ped[0].size: " << CsI2Ped[0].size() << std::endl; 
 
 	if (result == 1)
 	{
