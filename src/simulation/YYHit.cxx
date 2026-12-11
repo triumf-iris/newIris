@@ -136,10 +136,6 @@ Double_t YYHit::ELoss(nucleus ncl, Double_t E, Double_t theta)
 	E -= YYDetector::eLossFrontDL(ncl, E, T, 0);
 	dE0 = YYDetector::eLossMain(ncl, E, SegThickness[sector], T, 0);
 	dE_ideal0 = YYDetector::eLossMain(ncl, E, Thickness, T, 0);
-	//E -= eloss(ncl, 13. / 27., E, 0.1 * 2.702 * 0.1 / cos(T), IrisMaterial::Al);
-	//E -= eloss(ncl, 5. / 10., E, 0.05 * 2.3502 * 0.1 / cos(T), IrisMaterial::B);
-	//dE0 = eloss(ncl, 14. / 28., E, SegThickness[sector] / cos(T), IrisMaterial::Si);
-	//dE_ideal0 = eloss(ncl, 14. / 28., E, Thickness / cos(T), IrisMaterial::Si);
 	E -= dE0;
 	E -= YYDetector::eLossBackDL(ncl, E, T, 0);
 	if (dE0 < 0.)
